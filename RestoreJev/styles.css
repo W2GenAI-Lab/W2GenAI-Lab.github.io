@@ -360,6 +360,21 @@ h1,h2 { text-wrap:balance; }
 }
 
 /* Video opens on request so the recorded stepper stays in view. */
+.film-preview {
+  display:block; position:relative; width:min(100%, 640px); margin:24px auto 0;
+  border-radius:12px; overflow:hidden; background:#f5f3ee;
+  box-shadow:0 0 0 1px #172a4614, 0 4px 16px #172a4610;
+}
+.film-preview img {display:block; width:100%; height:auto;}
+.film-preview span {
+  position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%);
+  display:grid; place-items:center; width:clamp(36px,8vw,60px); aspect-ratio:1;
+  background:#1238ff; color:white; border-radius:50%; border:2px solid white;
+  box-shadow:0 3px 16px #11264740;
+}
+.film-preview svg {width:52%;}
+.film-preview:is(:hover,:focus-visible) span {background:#081fb7;}
+.film-preview:focus-visible {outline:3px solid var(--blue); outline-offset:4px;}
 .btn-film {background:var(--blue-soft); color:#045a9e; border-color:#cee3f8;}
 .btn-film:hover {border-color:var(--blue);}
 .btn-film span {font-size:.78rem; font-weight:500; font-variant-numeric:tabular-nums;}

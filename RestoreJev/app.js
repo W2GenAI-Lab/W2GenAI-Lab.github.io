@@ -435,11 +435,18 @@ revealDetails();
     sync();
   });
   get('closeFilm').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>player.pause());
+  dialog.addEventListener('close',()=>{
+    player.pause();
+    if (location.hash === '#video') history.replaceState(null, '', location.pathname + location.search);
+  });
   dialog.addEventListener('click',event=>{
     if (event.target!==dialog) return;
     const r=dialog.getBoundingClientRect();
     if (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) dialog.close();
   });
-  if (location.hash==='#video') showAt(0,false);
+  function openVideoLink() {
+    if (location.hash === '#video') showAt(0, false);
+  }
+  window.addEventListener('hashchange', openVideoLink);
+  openVideoLink();
 })();
