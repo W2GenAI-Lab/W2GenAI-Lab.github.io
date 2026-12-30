@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RestoreJev: Learning Agentic Image Restoration with System One Decisions</title>
+  <meta name="description" content="RestoreJev learns how to order image restoration tools and when to stop for three restoration goals. Explore recorded decisions and MiO100 results." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Project navigation">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">RestoreJev</a>
+      <button id="navToggle" type="button" aria-expanded="false" aria-controls="sectionNav">Sections <span aria-hidden="true">☰</span></button>
+      <div class="nav-links" id="sectionNav">
+        <a href="#top" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h4"/></svg>Paper info</a>
+        <a href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg>Framework</a>
+        <a href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3z M3 16l6-6 5 5 3-3 4 4 M16 8h1"/></svg>Gallery</a>
+        <a href="#trace-demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v5H4z M15 15h5v5h-5z M9 6.5h8.5V15 M15 12l2.5 3 2.5-3"/></svg>Decisions</a>
+        <a href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8 M16 7h4 M4 17h4 M12 17h8 M12 5h4v4h-4z M8 15h4v4H8z"/></svg>Comparison</a>
+        <a href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17 M8 16V9 M13 16V5 M18 16v-4"/></svg>Benchmarks</a>
+        <a href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6l-3 5H4l3-5H4z M14 6h6v6l-3 5h-3l3-5h-3z"/></svg>Citation</a>
+        <a href="#release"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>Contact</a>
+      </div>
+      <div class="lab-signature">W2GenAI-Lab<br /><span>HKUST(GZ) &amp; HKUST</span></div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="top" class="hero">
+    <div class="container hero-inner">
+      <h1 class="hero-title">
+        <span class="accent">RestoreJev</span>
+        Learning Agentic Image Restoration<br class="wide-break" /> with System One Decisions
+      </h1>
+      <div class="authors">
+        <a class="author" href="https://feisong123.github.io" target="_blank" rel="noopener">Song Fei<sup>1</sup></a>
+        <a class="author" href="https://owen718.github.io/" target="_blank" rel="noopener">Tian Ye<sup>1</sup></a>
+        <span class="author">Sicheng Yang<sup>1</sup></span>
+        <span class="author">Wenxue Li<sup>1</sup></span>
+        <a class="author" href="https://sites.google.com/site/indexlzhu/home" target="_blank" rel="noopener">Lei Zhu<sup>1,2*</sup></a>
+      </div>
+      <div class="affiliations">
+        <span><sup>1</sup>The Hong Kong University of Science and Technology (Guangzhou)</span>
+        <span class="sep">&middot;</span>
+        <span><sup>2</sup>The Hong Kong University of Science and Technology</span>
+        <span class="sep">&middot;</span>
+        <span><sup>*</sup>Corresponding author</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="assets/RestoreJev.pdf">Paper <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-dark" href="https://github.com/W2GenAI-Lab/RestoreJev">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-hf" href="https://huggingface.co/W2GenAI/RestoreJev">Models <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-film" href="assets/video/RestoreJev-film-1080p.mp4" data-film="0" aria-haspopup="dialog" aria-label="Watch the 52-second project video"><svg viewBox="0 0 18 18" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M4 2.5a1 1 0 0 1 1.5-.86L16 8.14a1 1 0 0 1 0 1.72L5.5 16.36A1 1 0 0 1 4 15.5Z"/></svg>Video <span>0:52</span></a>
+        <a class="btn btn-ghost" href="#bibtex">BibTeX</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <section class="section" id="overview">
+    <div class="container">
+      <div class="section-head">
+        <h2>Framework</h2>
+        <p>Dehazing can amplify noise. Denoising too early can erase texture. RestoreJev learns which edit to make first by looking ahead through sequences of tools during training. At inference, one forward pass selects a tool or STOP from the current image and the restoration goal.</p>
+      </div>
+      <figure class="paper-figure">
+        <img src="assets/img/teaser.png" alt="A language planner generates and parses a tool call. Jev predicts all action probabilities in one pass." />
+      </figure>
+      <details id="method" class="disclosure">
+        <summary>How RestoreJev chooses the next edit</summary>
+        <p>RestoreJev learns which tool to try first from the best outcomes of multi-step sequences. For a photograph taken in low light and rain, brightening first can help the next tool remove rain.</p>
+        <a class="watch-backup" href="assets/video/RestoreJev-film-1080p.mp4#t=19.37" data-film="19.37" aria-haspopup="dialog">▶ Watch the example</a>
+      <figure class="paper-figure">
+        <img src="assets/img/method.png" alt="RestoreJev chooses one action per forward pass and runs only the selected tool" loading="lazy" />
+        <figcaption>
+          After each edit, RestoreJev scores all 23 tools and STOP again using the updated image.
+        </figcaption>
+      </figure>
+
+      </details>
+    </div>
+  </section>
+
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Gallery</h2>
+        <p>Drag each divider to compare the input on the left with the balanced restoration on the right. Select a scene to see the full image and other methods.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure>
+          <div class="slider-stage">
+            <img class="slider-img" src="assets/img/c3_bal_crop.jpg" loading="lazy" alt="Restored detail of golden scales" />
+            <div class="slider-overlay"><img class="slider-img" src="assets/img/c3_lq_crop.jpg" loading="lazy" alt="Degraded detail of golden scales" /></div>
+            <div class="slider-handle" aria-hidden="true"><div class="slider-knob">&#8596;</div></div>
+            <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Dragon before and after restoration" />
+          </div>
+          <figcaption><a href="#compare" data-compare="c3">Dragon <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <figure>
+          <div class="slider-stage">
+            <img class="slider-img" src="assets/img/c1_bal_crop.jpg" loading="lazy" alt="Restored detail of snow and flowing water" />
+            <div class="slider-overlay"><img class="slider-img" src="assets/img/c1_lq_crop.jpg" loading="lazy" alt="Degraded detail of snow and flowing water" /></div>
+            <div class="slider-handle" aria-hidden="true"><div class="slider-knob">&#8596;</div></div>
+            <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Snowy river before and after restoration" />
+          </div>
+          <figcaption><a href="#compare" data-compare="c1">Snowy river <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <figure>
+          <div class="slider-stage">
+            <img class="slider-img" src="assets/img/c0_bal_crop.jpg" loading="lazy" alt="Restored detail of a rocky peak" />
+            <div class="slider-overlay"><img class="slider-img" src="assets/img/c0_lq_crop.jpg" loading="lazy" alt="Degraded detail of a rocky peak" /></div>
+            <div class="slider-handle" aria-hidden="true"><div class="slider-knob">&#8596;</div></div>
+            <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Mountain before and after restoration" />
+          </div>
+          <figcaption><a href="#compare" data-compare="c0">Mountain <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <figure>
+          <div class="slider-stage">
+            <img class="slider-img" src="assets/img/c2_bal_crop.jpg" loading="lazy" alt="Restored detail of a printed label" />
+            <div class="slider-overlay"><img class="slider-img" src="assets/img/c2_lq_crop.jpg" loading="lazy" alt="Degraded detail of a printed label" /></div>
+            <div class="slider-handle" aria-hidden="true"><div class="slider-knob">&#8596;</div></div>
+            <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Workshop before and after restoration" />
+          </div>
+          <figcaption><a href="#compare" data-compare="c2">Workshop <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="trace-demo" aria-label="Recorded restoration decisions">
+    <div class="container">
+      <div class="section-head">
+        <h2>Restoration decisions</h2>
+        <p>Follow two recorded MiO100 examples. At each step the model chooses one of 23 tools or STOP. Select a frame to inspect the decision.</p>
+      </div>
+      <div class="trace-controls">
+        <div class="pill-group" role="group" aria-label="Choose a recorded example">
+          <button class="pill active" data-trace="dog" aria-pressed="true">Rain + haze</button>
+          <button class="pill" data-trace="mountain" aria-pressed="false">Low light + noise</button>
+        </div>
+        <span class="trace-source">MiO100 &nbsp;·&nbsp; Fidelity goal &nbsp;·&nbsp; <strong id="traceGain">+8.40 dB</strong></span>
+      </div>
+      <div id="traceStepper" role="group" aria-label="Select a photo to inspect the next decision">
+        <button class="frame" data-step="0" aria-pressed="true" aria-controls="traceDetails">
+          <img src="assets/img/t0_s0.jpg" width="480" height="360" alt="Rain and haze obscure a golden retriever" />
+          <span class="step-caption"><b>Input</b><span class="psnr">13.39 dB</span></span>
+        </button>
+        <button class="frame" data-step="1" aria-pressed="false" aria-controls="traceDetails">
+          <img src="assets/img/t0_s1.jpg" width="480" height="360" alt="Rain streaks have been removed" />
+          <span class="step-caption"><b>After deraining</b><span class="psnr">14.52 dB</span></span>
+        </button>
+        <button class="frame" data-step="2" aria-pressed="false" aria-controls="traceDetails">
+          <img src="assets/img/t0_s2.jpg" width="480" height="360" alt="The restored photograph after dehazing" />
+          <span class="step-caption"><b>After dehazing</b><span class="psnr">21.79 dB</span></span>
+        </button>
+      </div>
+      <div id="traceDetails" aria-live="polite">
+        <div>
+          <div class="kicker" id="traceStepBadge">Decision 1 of 3</div>
+          <h2 id="traceHeadline">Remove rain with MPRNet</h2>
+          <p id="traceExplain">The three leading options all remove rain. Together they receive 72% of the probability.</p>
+        </div>
+        <div class="prob-bars" id="traceProbBars" aria-label="Three most likely actions"></div>
+      </div>
+      <div class="trace-footer">
+        <span>The bars show the three most likely next actions.</span>
+        <a id="referenceLink" href="assets/img/t0_gt.jpg" target="_blank" rel="noopener">View reference image ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Before/After Visual Comparison Slider -->
+  <section id="compare" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Compare methods and goals</h2>
+        <p>Compare RestoreJev with AgenticIR, 4KAgent or the reference image. On the snowy river, switching from balanced to perceptual reverses the order of RIDCP and OSEDiff.</p>
+      </div>
+
+      <div class="compare-toolbar">
+        <div class="pill-group" id="sceneTabs">
+          <button class="pill active" data-scene="c1"><img src="assets/img/c1_fid_full.jpg" width="120" height="64" alt="" loading="lazy" /><span>Snowy river</span></button>
+          <button class="pill" data-scene="c3"><img src="assets/img/c3_fid_full.jpg" width="120" height="64" alt="" loading="lazy" /><span>Dragon</span></button>
+          <button class="pill" data-scene="c0"><img src="assets/img/c0_fid_full.jpg" width="120" height="64" alt="" loading="lazy" /><span>Mountain</span></button>
+          <button class="pill" data-scene="c2"><img src="assets/img/c2_fid_full.jpg" width="120" height="64" alt="" loading="lazy" /><span>Workshop</span></button>
+        </div>
+        <div class="view-toggle">
+          <button class="mini-pill" data-view="crop">Crop</button>
+          <button class="mini-pill active" data-view="full">Wider view</button>
+        </div>
+      </div>
+
+      <div class="compare-selectors">
+        <div class="sel-group">
+          <label for="leftSelect">Left</label>
+          <select id="leftSelect">
+            <option value="lq">Degraded input</option>
+            <option value="air">AgenticIR (rerun)</option>
+            <option value="4ka">4KAgent (rerun)</option>
+            <option value="fid">RestoreJev — Fidelity</option>
+            <option value="bal" selected>RestoreJev — Balanced</option>
+            <option value="per">RestoreJev — Perceptual</option>
+          </select>
+        </div>
+        <div class="sel-group">
+          <label for="rightSelect">Right</label>
+          <select id="rightSelect">
+            <option value="fid">RestoreJev — Fidelity</option>
+            <option value="bal">RestoreJev — Balanced</option>
+            <option value="per" selected>RestoreJev — Perceptual</option>
+            <option value="gt">Ground Truth</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="sceneDescription"></p>
+      <div class="slider-stage" id="sliderStage">
+        <img id="imgRight" class="slider-img" src="assets/img/c1_per_full.jpg" alt="Right comparison image" />
+        <div class="slider-overlay" id="sliderOverlay">
+          <img id="imgLeft" class="slider-img" src="assets/img/c1_bal_full.jpg" alt="Left comparison image" />
+        </div>
+        <div class="slider-handle" id="sliderHandle">
+          <div class="slider-knob" aria-hidden="true">&#8596;</div>
+        </div>
+        <div class="stage-tag stage-tag-left" id="tagLeft"></div>
+        <div class="stage-tag stage-tag-right" id="tagRight"></div>
+        <input id="sliderRange" class="slider-range" type="range" min="0" max="100" value="50" aria-label="Comparison slider" />
+      </div>
+
+      <div class="compare-meta" id="compareMeta" aria-live="polite"></div>
+      <p class="compare-note">The red box marks the crop. PSNR uses the full image. * denotes bicubic upsampling. Paths show retained operations, while call counts include discarded trials.</p>
+    </div>
+  </section>
+
+  <!-- Benchmark results -->
+  <section id="results" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">MiO100 benchmark</span>
+        <h2>Restoration quality and inference time</h2>
+        <p>Balanced RestoreJev takes <strong>2.06 seconds per image</strong> on one H200, about <strong>15×</strong> faster than AgenticIR and <strong>60×</strong> faster than 4KAgent with all models preloaded.</p>
+      </div>
+
+      <figure class="paper-figure">
+        <img src="assets/img/score_time.png" alt="Quality against time per image Pareto frontier on MiO100" loading="lazy" />
+        <figcaption>
+          <strong>One model, three objectives.</strong> The left panel shows LPIPS and MUSIQ. The right panel separates per-call loading from preloaded inference on one H200.
+        </figcaption>
+      </figure>
+
+      <!-- Compact MiO100 Summary Table -->
+      <div class="panel-card full-table-card">
+        <div class="table-card-head">
+          <div>
+            <h3>MiO100 results</h3>
+            <p class="panel-desc">Quality covers 1,440 images. Baseline scores come from the papers cited in Table 4. Timing uses a shared 48-image subset and a replacement language planner for both baselines.</p>
+          </div>
+          <span class="badge-blue">Tables 4 &amp; 5</span>
+        </div>
+        <div class="table-scroll">
+          <table class="clean-table num-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Time / image &darr;</th>
+                <th>Grp A PSNR (RGB/Y)&uarr;</th>
+                <th>Grp B PSNR (RGB/Y)&uarr;</th>
+                <th>Grp C PSNR (RGB/Y)&uarr;</th>
+                <th>Grp C LPIPS&darr;</th>
+                <th>Grp C MUSIQ&uarr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>AgenticIR</td><td>30.96 s</td><td>21.04 / &ndash;</td><td>20.55 / &ndash;</td><td>18.82 / &ndash;</td><td>0.449</td><td>48.68</td></tr>
+              <tr><td>MAIR</td><td>–</td><td>21.02 / &ndash;</td><td>20.92 / &ndash;</td><td>19.42 / &ndash;</td><td>0.414</td><td>51.36</td></tr>
+              <tr><td>4KAgent</td><td>123.45 s</td><td>&ndash; / 21.48</td><td>&ndash; / 20.95</td><td>&ndash; / 19.77</td><td>0.427</td><td>55.56</td></tr>
+              <tr><td>SEAR</td><td>–</td><td>&ndash; / 21.80</td><td>&ndash; / 22.13</td><td>&ndash; / 20.61</td><td>0.417</td><td>52.73</td></tr>
+              <tr><td>TIR-Agent</td><td>–</td><td><strong>22.07</strong> / &ndash;</td><td><strong>22.80</strong> / &ndash;</td><td>19.53 / &ndash;</td><td>0.412</td><td>56.93</td></tr>
+              <tr class="row-hi"><td><strong>RestoreJev (fidelity)</strong></td><td>2.93 s</td><td>21.89 / <strong>23.62</strong></td><td>22.13 / <strong>23.84</strong></td><td><strong>19.94</strong> / <strong>21.58</strong></td><td>0.440</td><td>45.81</td></tr>
+              <tr class="row-hi"><td><strong>RestoreJev (balanced)</strong></td><td>2.06 s</td><td>20.57 / 22.28</td><td>20.91 / 22.60</td><td>18.26 / 19.87</td><td><strong>0.318</strong></td><td>69.41</td></tr>
+              <tr class="row-hi"><td><strong>RestoreJev (perceptual)</strong></td><td>1.67 s</td><td>19.61 / 21.27</td><td>19.80 / 21.43</td><td>17.90 / 19.50</td><td>0.328</td><td><strong>69.54</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bibtex" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Citation</h2>
+      </div>
+      <div class="bib-card">
+        <button id="copyBibBtn" class="copy-btn">Copy BibTeX</button>
+        <pre id="bibtexCode">@misc{fei2026restorejev,
+  title   = {RestoreJev: Learning Agentic Image Restoration with System One Decisions},
+  author  = {Fei, Song and Ye, Tian and Yang, Sicheng and Li, Wenxue and Zhu, Lei},
+  note    = {Manuscript},
+  year    = {2026}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="release" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p>For research questions, contact <a href="mailto:sfei285@connect.hkust-gz.edu.cn">Song Fei</a>. For setup or inference issues, visit <a href="https://github.com/W2GenAI-Lab/RestoreJev/issues">GitHub Issues</a>.</p>
+      </div>
+      <div class="resource-links">
+        <a href="https://github.com/W2GenAI-Lab/RestoreJev#quick-start">GitHub quick start</a>
+        <a href="https://huggingface.co/W2GenAI/RestoreJev">Model weights</a>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>RestoreJev</strong> &middot; W2GenAI-Lab, HKUST(GZ) &amp; HKUST</div>
+      <div class="footer-links">
+        <a href="https://w2genai-lab.github.io/">More projects</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="filmDialog" aria-labelledby="filmHeading">
+    <div class="film-top">
+      <h2 id="filmHeading">RestoreJev</h2>
+      <button type="button" id="filmCC" lang="zh-Hans" aria-pressed="false">中文字幕</button>
+      <a href="assets/video/RestoreJev-film-1080p.mp4" download aria-label="Download the 1080p video">MP4 ↓</a>
+      <button type="button" id="closeFilm" aria-label="Close video" autofocus>×</button>
+    </div>
+    <video id="film" controls playsinline preload="none" poster="assets/video/RestoreJev-film-poster.jpg"
+           width="1920" height="1080" aria-label="RestoreJev research overview" src="assets/video/RestoreJev-film-1080p.mp4"></video>
+    <div id="filmCaption" lang="zh-Hans" hidden></div>
+    <div class="film-nav" role="group" aria-label="Video chapters">
+      <button type="button" data-cue="0">Overview</button>
+      <button type="button" data-cue="10.77">Restoration</button>
+      <button type="button" data-cue="19.37">Value backup</button>
+      <button type="button" data-cue="32.27">Changing goals</button>
+      <button type="button" data-cue="40.87">Speed</button>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
