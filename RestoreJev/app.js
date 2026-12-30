@@ -177,7 +177,7 @@ frames.forEach((button, i) => button.addEventListener('click', () => {
   activeStep = i;
   renderTrace();
 }));
-for (const attr of ['trace', 'scene', 'view']) {
+for (const attr of ['trace', 'scene']) {
   const controls = document.querySelectorAll('[data-' + attr + ']');
   controls.forEach(button => {
     button.setAttribute('aria-pressed', button.classList.contains('active'));
@@ -191,8 +191,7 @@ for (const attr of ['trace', 'scene', 'view']) {
         activeStep = 0;
         renderTrace();
       } else {
-        if (attr === 'scene') activeScene = button.dataset.scene;
-        else activeView = button.dataset.view;
+        activeScene = button.dataset.scene;
         renderCompare();
       }
     });
@@ -255,7 +254,6 @@ const SCENES = {
 };
 
 let activeScene = 'c1';
-let activeView = 'full';
 
 function renderCompare() {
   const sc = SCENES[activeScene];
@@ -264,15 +262,21 @@ function renderCompare() {
   const lm = sc.methods[lKey];
   const rm = sc.methods[rKey];
 
-  document.getElementById('imgLeft').src = `assets/img/${sc.prefix}_${lKey}_${activeView}.jpg`;
-  document.getElementById('imgRight').src = `assets/img/${sc.prefix}_${rKey}_${activeView}.jpg`;
+  document.getElementById('imgLeft').src = `assets/img/${sc.prefix}_${lKey}_full.jpg`;
+  document.getElementById('imgRight').src = `assets/img/${sc.prefix}_${rKey}_full.jpg`;
   get('sceneDescription').textContent = sc.title;
   get('imgLeft').alt = sc.title + ' — ' + lm.name;
   get('imgRight').alt = sc.title + ' — ' + rm.name;
-  get('sliderStage').style.aspectRatio = activeView === 'crop' ? '1' : activeScene === 'c0' ? '420 / 327' : '420 / 262';
+  get('sliderStage').style.aspectRatio = activeScene === 'c0' ? '420 / 327' : '420 / 262';
   const name = m => m.name.replace('RestoreJev (','').replace(')','').replace('Degraded Input','Input');
   get('tagLeft').textContent = name(lm);
   get('tagRight').textContent = name(rm);
+  for (const [side, key, method] of [['Left', lKey, lm], ['Right', rKey, rm]]) {
+    const detail = get('detail' + side);
+    detail.src = `assets/img/${sc.prefix}_${key}_crop.jpg`;
+    detail.alt = sc.title + ' — ' + method.name + ', enlarged detail';
+    get('detail' + side + 'Name').textContent = name(method);
+  }
   get('compareMeta').innerHTML = [lm,rm].map(m => `
     <div class="meta-pill">
       <strong>${m.name}</strong>
@@ -306,7 +310,6 @@ document.querySelectorAll('[data-compare]').forEach(link => {
     get('leftSelect').value = 'lq';
     get('rightSelect').value = 'bal';
     get('sliderRange').value = '50';
-    document.querySelector('[data-view="full"]').click();
     document.querySelector(`[data-scene="${link.dataset.compare}"]`).click();
   });
 });
