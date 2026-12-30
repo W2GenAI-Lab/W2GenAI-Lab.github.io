@@ -1,0 +1,24 @@
+RestoreJev/index.html
+  s_6a302fb2c96a75::t_06f0999e7b71b3 54-317
+  s_6a302fb2c96a75::t_838864b69bdd83 1-53,318-352
+RestoreJev/app.js
+  s_6a302fb2c96a75::t_35473e7cce33f2 1-445
+RestoreJev/styles.css
+  s_6a302fb2c96a75::t_8fa082e81c0836 1-397
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "ad2d1937da6957cfca74334a84196ce0a9e8a46a",
+  "prompts": {},
+  "sessions": {
+    "s_6a302fb2c96a75": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5f5-f9fb-7d72-ae3b-8d08ff207438",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "FeiSong123 <xsong2008@126.com>"
+    }
+  }
+}
