@@ -331,11 +331,10 @@ body {margin-left:226px; padding:26px clamp(18px,3.2vw,64px) 0; overflow-x:clip;
 .gallery-grid a:hover, .resource-links a:hover { text-decoration:underline; }
 .resource-links { display:flex; gap:10px 25px; justify-content:center; flex-wrap:wrap; font-weight:600; }
 #release .section-head { margin-bottom:18px; }
-#overview > .container > figure { border:0; box-shadow:none; margin:0 auto; padding:0; max-width:940px; }
-#method h3 { margin:0 0 10px; font-size:clamp(1.18rem,2.3vw,1.55rem); letter-spacing:-.03em; }
-#method { text-align:center; margin-top:30px; }
-#method p { color:var(--ink-muted); max-width:740px; margin:0 auto; }
-#method .watch-backup { margin:10px auto 18px; }
+#overview .fw-bar { display:flex; justify-content:center; margin-bottom:18px; }
+#overview .fw-figure { max-width:960px; margin:0 auto; padding:18px; }
+.fw-cap { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:14px; }
+.fw-cap .watch-backup { margin:0; white-space:nowrap; }
 a { color: var(--blue); text-underline-offset: 3px; }
 #release .container, #bibtex .container { max-width:920px; }
 #bibtex { background:var(--bg); }

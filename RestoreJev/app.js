@@ -461,6 +461,43 @@ document.getElementById('copyBibBtn').addEventListener('click', async () => {
   }
 });
 
+// Framework 2-tab diagram switcher (System One Inference / Lookahead Training)
+const FW_VIEWS = {
+  infer: {
+    src: 'assets/img/method.png',
+    alt: 'System Two candidate-evaluation agents vs RestoreJev System One single-pass closed loop',
+    caption: 'At each step, RestoreJev scores all 23 tools and STOP in one forward pass, runs only the selected tool, and repeats until STOP.',
+    cue: '4.30',
+    link: '▶ Watch walkthrough'
+  },
+  train: {
+    src: 'assets/img/data_tree.png',
+    alt: 'Offline lookahead value backup, group-first soft targets, and Jev training',
+    caption: 'Offline trajectories pass each path’s net gain back to its first action, and group-first soft targets keep larger tool families from crowding out a better single tool.',
+    cue: '30.10',
+    link: '▶ Watch lookahead example'
+  }
+};
+document.querySelectorAll('#fwTabs [data-fw]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const view = FW_VIEWS[btn.dataset.fw];
+    if (!view) return;
+    document.querySelectorAll('#fwTabs [data-fw]').forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    const img = get('fwImg');
+    img.src = view.src;
+    img.alt = view.alt;
+    get('fwCaption').textContent = view.caption;
+    const link = get('fwVideoLink');
+    link.href = `assets/video/RestoreJev-film-1080p.mp4#t=${view.cue}`;
+    link.dataset.film = view.cue;
+    link.textContent = view.link;
+  });
+});
+
 // Initial renders
 renderTrace();
 const startScene = new URLSearchParams(location.search).get('scene');
