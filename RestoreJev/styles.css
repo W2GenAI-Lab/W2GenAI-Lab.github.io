@@ -184,7 +184,16 @@ body {margin-left:226px; padding:26px clamp(18px,3.2vw,64px) 0; overflow-x:clip;
 .gallery-card figcaption strong { color: var(--ink); font-weight: 700; }
 .gallery-card figcaption span { color: var(--ink-muted); font-size: 0.82rem; }
 
-/* Unified 2-column Comparison Workbench */
+/* Unified Gallery + Qualitative Comparisons + Interactive Workbench */
+.visual-divider { border: 0; border-top: 1px solid var(--line); margin: 42px 0 36px; }
+.compare-subsection { scroll-margin-top: 24px; }
+.compare-subsection .section-head h3 { margin: 0 0 10px; font-size: 1.55rem; font-weight: 800; letter-spacing: -0.025em; }
+.qual-plates { display: flex; flex-direction: column; gap: 22px; margin-bottom: 36px; }
+.qual-plates .paper-figure { margin: 0; padding: 16px; }
+.workbench-head { text-align: center; max-width: 680px; margin: 0 auto 18px; }
+.workbench-head h4 { margin: 0 0 6px; font-size: 1.18rem; font-weight: 760; letter-spacing: -0.02em; }
+.workbench-head p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+
 .compare-scene-bar { display: flex; justify-content: center; margin-bottom: 22px; }
 #sceneTabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 760px; }
 #sceneTabs .pill { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 10px; text-align: center; min-width: 0; }

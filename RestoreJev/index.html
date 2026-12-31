@@ -16,8 +16,8 @@
         <a href="#top" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h4"/></svg>Paper info</a>
         <a href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg>Framework</a>
         <a href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3z M3 16l6-6 5 5 3-3 4 4 M16 8h1"/></svg>Gallery</a>
-        <a href="#trace-demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v5H4z M15 15h5v5h-5z M9 6.5h8.5V15 M15 12l2.5 3 2.5-3"/></svg>Decisions</a>
         <a href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8 M16 7h4 M4 17h4 M12 17h8 M12 5h4v4h-4z M8 15h4v4H8z"/></svg>Comparison</a>
+        <a href="#trace-demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v5H4z M15 15h5v5h-5z M9 6.5h8.5V15 M15 12l2.5 3 2.5-3"/></svg>Decisions</a>
         <a href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17 M8 16V9 M13 16V5 M18 16v-4"/></svg>Benchmarks</a>
         <a href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6l-3 5H4l3-5H4z M14 6h6v6l-3 5h-3l3-5h-3z"/></svg>Citation</a>
         <a href="#release"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>Contact</a>
@@ -97,7 +97,7 @@
   <section id="gallery" class="section">
     <div class="container">
       <div class="section-head">
-        <h2>Gallery</h2>
+        <h2>Gallery &amp; Visual Comparisons</h2>
         <p>Drag each divider to compare the degraded input on the left with RestoreJev on the right.</p>
       </div>
       <div class="gallery-grid">
@@ -146,6 +146,103 @@
           <figcaption><strong>Dragon Scales</strong><span>Rain + Noise + LR · HAT-GAN → X-Restormer</span></figcaption>
         </figure>
       </div>
+
+      <hr class="visual-divider" />
+
+      <div id="compare" class="compare-subsection">
+        <div class="section-head">
+          <h3>Compare methods and goals</h3>
+          <p>Side-by-side MiO100 visual comparisons from the paper (Figures 5 and 10), showing full RGB PSNR and retained tool sequences across AgenticIR, 4KAgent, and all three RestoreJev goals.</p>
+        </div>
+
+        <div class="qual-plates">
+          <figure class="paper-figure">
+            <img src="assets/img/qual_main.png" loading="lazy" alt="Paper Figure 5: qualitative comparison on Mountain and Dragon across Input, AgenticIR, 4KAgent, RestoreJev Fidelity/Balanced/Perceptual, and Ground Truth" />
+            <figcaption><strong>Paper Figure 5 (Mountain &amp; Dragon):</strong> Fidelity and balanced modes stop after the same edit on the mountain (top) and diverge at the third decision on the dragon (bottom). * denotes bicubic upsampling.</figcaption>
+          </figure>
+          <figure class="paper-figure">
+            <img src="assets/img/qual_supp.png" loading="lazy" alt="Paper Figure 10: qualitative comparison on Snowy River and Workshop showing goal-conditioned tool reversal" />
+            <figcaption><strong>Paper Figure 10 (Snowy River &amp; Workshop):</strong> Changing the goal reverses the order of RIDCP and OSEDiff on the snowy river (top) or selects different dehazers before OSEDiff on the workshop scene (bottom).</figcaption>
+          </figure>
+        </div>
+
+        <div class="workbench-head">
+          <h4>Interactive detail inspector</h4>
+          <p>Pick any scene and method pair to inspect the enlarged red-boxed region pixel by pixel.</p>
+        </div>
+
+        <div class="compare-scene-bar">
+          <div class="pill-group" id="sceneTabs" role="group" aria-label="Choose a MiO100 scene">
+            <button class="pill active" data-scene="c1"><strong>Snowy River</strong><span>Haze + Noise</span></button>
+            <button class="pill" data-scene="c3"><strong>Dragon</strong><span>Rain + Noise + LR</span></button>
+            <button class="pill" data-scene="c0"><strong>Mountain</strong><span>Noise + JPEG</span></button>
+            <button class="pill" data-scene="c2"><strong>Workshop</strong><span>Haze + Blur + LR</span></button>
+          </div>
+        </div>
+
+        <div class="compare-workbench">
+          <!-- Left column: full-scene context + clean pill pickers + metrics -->
+          <div class="compare-sidebar">
+            <div class="overview-card">
+              <img id="contextImg" src="assets/img/c1_per_full.jpg" alt="Full scene showing marked red region" />
+              <div class="overview-cap">
+                <span id="sceneDescription">Snowy River (Group B: Haze + Noise)</span>
+                <span class="roi-hint">Red box = right view</span>
+              </div>
+            </div>
+
+            <div class="picker-block">
+              <div class="picker-row">
+                <span class="picker-label left-dot">Left</span>
+                <div class="chip-row" id="leftChips" role="group" aria-label="Left method">
+                  <button type="button" class="chip" data-left="lq">Input</button>
+                  <button type="button" class="chip" data-left="air">AgenticIR</button>
+                  <button type="button" class="chip" data-left="4ka">4KAgent</button>
+                  <button type="button" class="chip" data-left="fid">Fidelity</button>
+                  <button type="button" class="chip active" data-left="bal">Balanced</button>
+                  <button type="button" class="chip" data-left="per">Perceptual</button>
+                </div>
+              </div>
+              <div class="picker-row">
+                <span class="picker-label right-dot">Right</span>
+                <div class="chip-row" id="rightChips" role="group" aria-label="Right method">
+                  <button type="button" class="chip" data-right="fid">Fidelity</button>
+                  <button type="button" class="chip" data-right="bal">Balanced</button>
+                  <button type="button" class="chip active" data-right="per">Perceptual</button>
+                  <button type="button" class="chip" data-right="gt">Ground Truth</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="compare-meta" id="compareMeta" aria-live="polite"></div>
+          </div>
+
+          <!-- Right column: big unobstructed hero slider -->
+          <div class="compare-main">
+            <div class="stage-toolbar">
+              <span class="stage-caption" id="stageCaption">Enlarged red-box detail</span>
+              <div class="view-toggle" id="viewToggle" role="group" aria-label="Comparison view mode">
+                <button type="button" class="vbtn active" data-view="crop" aria-pressed="true">Zoomed detail</button>
+                <button type="button" class="vbtn" data-view="full" aria-pressed="false">Full image</button>
+              </div>
+            </div>
+            <div class="slider-stage compare-stage" id="sliderStage">
+              <img id="imgRight" class="slider-img" src="assets/img/c1_per_crop.jpg" alt="Right comparison image" />
+              <div class="slider-overlay" id="sliderOverlay">
+                <img id="imgLeft" class="slider-img" src="assets/img/c1_bal_crop.jpg" alt="Left comparison image" />
+              </div>
+              <div class="slider-handle" id="sliderHandle">
+                <div class="slider-knob" aria-hidden="true">&#9664; &#9654;</div>
+              </div>
+              <div class="stage-tag stage-tag-left" id="tagLeft"></div>
+              <div class="stage-tag stage-tag-right" id="tagRight"></div>
+              <input id="sliderRange" class="slider-range" type="range" min="0" max="100" value="50" aria-label="Comparison slider" />
+            </div>
+          </div>
+        </div>
+
+        <p class="compare-note">PSNR is measured on the full image. * denotes bicubic upsampling. Paths show retained operations; call counts include discarded trials.</p>
+      </div>
     </div>
   </section>
 
@@ -189,88 +286,6 @@
         <span>The bars show the three most likely next actions.</span>
         <a id="referenceLink" href="assets/img/t0_gt.jpg" target="_blank" rel="noopener">View reference image ↗</a>
       </div>
-    </div>
-  </section>
-
-  <!-- Interactive Before/After Visual Comparison Workbench -->
-  <section id="compare" class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>Compare methods and goals</h2>
-        <p>Select a MiO100 scene and any pair of methods or goals, then drag directly on the enlarged red-boxed detail (or switch to the full image). On the snowy river, changing the goal reverses the order of RIDCP and OSEDiff.</p>
-      </div>
-
-      <div class="compare-scene-bar">
-        <div class="pill-group" id="sceneTabs" role="group" aria-label="Choose a MiO100 scene">
-          <button class="pill active" data-scene="c1"><strong>Snowy River</strong><span>Haze + Noise</span></button>
-          <button class="pill" data-scene="c3"><strong>Dragon</strong><span>Rain + Noise + LR</span></button>
-          <button class="pill" data-scene="c0"><strong>Mountain</strong><span>Noise + JPEG</span></button>
-          <button class="pill" data-scene="c2"><strong>Workshop</strong><span>Haze + Blur + LR</span></button>
-        </div>
-      </div>
-
-      <div class="compare-workbench">
-        <!-- Left column: full-scene context + clean pill pickers + metrics -->
-        <div class="compare-sidebar">
-          <div class="overview-card">
-            <img id="contextImg" src="assets/img/c1_per_full.jpg" alt="Full scene showing marked red region" />
-            <div class="overview-cap">
-              <span id="sceneDescription">Snowy River (Group B: Haze + Noise)</span>
-              <span class="roi-hint">Red box = right view</span>
-            </div>
-          </div>
-
-          <div class="picker-block">
-            <div class="picker-row">
-              <span class="picker-label left-dot">Left</span>
-              <div class="chip-row" id="leftChips" role="group" aria-label="Left method">
-                <button type="button" class="chip" data-left="lq">Input</button>
-                <button type="button" class="chip" data-left="air">AgenticIR</button>
-                <button type="button" class="chip" data-left="4ka">4KAgent</button>
-                <button type="button" class="chip" data-left="fid">Fidelity</button>
-                <button type="button" class="chip active" data-left="bal">Balanced</button>
-                <button type="button" class="chip" data-left="per">Perceptual</button>
-              </div>
-            </div>
-            <div class="picker-row">
-              <span class="picker-label right-dot">Right</span>
-              <div class="chip-row" id="rightChips" role="group" aria-label="Right method">
-                <button type="button" class="chip" data-right="fid">Fidelity</button>
-                <button type="button" class="chip" data-right="bal">Balanced</button>
-                <button type="button" class="chip active" data-right="per">Perceptual</button>
-                <button type="button" class="chip" data-right="gt">Ground Truth</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="compare-meta" id="compareMeta" aria-live="polite"></div>
-        </div>
-
-        <!-- Right column: big unobstructed hero slider -->
-        <div class="compare-main">
-          <div class="stage-toolbar">
-            <span class="stage-caption" id="stageCaption">Enlarged red-box detail</span>
-            <div class="view-toggle" id="viewToggle" role="group" aria-label="Comparison view mode">
-              <button type="button" class="vbtn active" data-view="crop" aria-pressed="true">Zoomed detail</button>
-              <button type="button" class="vbtn" data-view="full" aria-pressed="false">Full image</button>
-            </div>
-          </div>
-          <div class="slider-stage compare-stage" id="sliderStage">
-            <img id="imgRight" class="slider-img" src="assets/img/c1_per_crop.jpg" alt="Right comparison image" />
-            <div class="slider-overlay" id="sliderOverlay">
-              <img id="imgLeft" class="slider-img" src="assets/img/c1_bal_crop.jpg" alt="Left comparison image" />
-            </div>
-            <div class="slider-handle" id="sliderHandle">
-              <div class="slider-knob" aria-hidden="true">&#9664; &#9654;</div>
-            </div>
-            <div class="stage-tag stage-tag-left" id="tagLeft"></div>
-            <div class="stage-tag stage-tag-right" id="tagRight"></div>
-            <input id="sliderRange" class="slider-range" type="range" min="0" max="100" value="50" aria-label="Comparison slider" />
-          </div>
-        </div>
-      </div>
-
-      <p class="compare-note">PSNR is measured on the full image. * denotes bicubic upsampling. Paths show retained operations; call counts include discarded trials.</p>
     </div>
   </section>
 
