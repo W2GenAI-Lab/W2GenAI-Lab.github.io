@@ -191,25 +191,44 @@ body {margin-left:226px; padding:26px clamp(18px,3.2vw,64px) 0;}
 .detail-pair img {display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--line);}
 .detail-pair figcaption {text-align:center; font-size:clamp(.84rem,2.2vw,1rem); font-weight:650; margin:0 0 8px;}
 #compare .compare-meta {max-width:740px;}
-.table-scroll {overflow:auto; border:1px solid var(--line); border-radius:10px; max-width:100%;}
-.benchmark {border-collapse:separate; border-spacing:0; width:100%; text-align:center; font-size:clamp(.77rem,1vw,.875rem); font-variant-numeric:tabular-nums;}
-.benchmark th,.benchmark td {padding:9px 7px; white-space:nowrap; border-bottom:1px solid #e9eef5;}
-.benchmark thead th {background:#f0f4fa; color:#25344b; font-weight:660;}
-.benchmark .ours {background:#f2f8ff;}
-.benchmark thead .ours {background:#deedff; color:#095492;}
-.benchmark [scope=rowgroup] {background:#f7f9fc; border-right:1px solid var(--line);}
-.benchmark [scope=rowgroup] span {display:block; font-weight:450; color:var(--ink-muted); font-size:.74rem; margin-top:3px;}
-.benchmark [scope=row] {position:sticky; left:0; background:white; text-align:left; border-right:1px solid var(--line); font-weight:550;}
-.benchmark tbody+tbody tr:first-child > * {border-top:1px solid #c6d4e4;}
-.benchmark tbody tr:hover > :not([scope=rowgroup]) {background:#eaf4ff;}
-.benchmark strong {color:#065dab; font-weight:780;}
+#results {max-width:1450px;}
+#results .container {max-width:none; padding-inline:clamp(10px,.9vw,18px);}
+#results .paper-figure {max-width:1032px; margin-inline:auto;}
+.panel-card.full-table-card {border:0; padding:0; box-shadow:none;}
+.full-table-card .panel-desc {margin:0; max-width:100ch;}
+.table-card-head > div {flex:1 1 30rem;}
+.table-scroll {overflow:auto; border:1px solid #d8e1ed; border-radius:10px; container-type:inline-size;}
+.benchmark {border-collapse:separate; border-spacing:0; width:100%; text-align:center; font-size:clamp(.665rem,1.071cqi,.9rem); font-family:Arial, sans-serif; line-height:1.3; font-variant-numeric:tabular-nums;}
+.benchmark th,.benchmark td {padding:10px clamp(2px,.21cqi,4px); white-space:nowrap;}
+.benchmark thead th {background:#f1f5fa; color:#263955; font-weight:650; border-bottom:1px solid #d8e1ed;}
+.benchmark thead tr:first-child th {background:#eaf1f9; font-size:1.18em;}
+.benchmark thead span {font-size:.85em; font-weight:450; margin-left:.45em; color:var(--ink-muted);}
+.benchmark thead .timing span {display:block; margin:2px 0 0;}
+.benchmark thead tr+tr th {font-size:.9em; line-height:1.45;}
+.benchmark .start,.benchmark .timing,.benchmark [scope=colgroup] {border-left:1px solid #c5d4e5;}
+.benchmark tbody tr+tr > * {border-top:1px solid #e6edf5;}
+.benchmark :is([scope=row],[rowspan]) {position:sticky; left:0; z-index:1; text-align:left; padding-inline:7px; box-shadow:1px 0 #c5d4e5;}
+.benchmark [scope=row] {background:white; font-weight:580;}
+.benchmark [scope=row] span {display:block; font-weight:450;}
+.benchmark tbody .timing {background:#f7f9fc;}
+.benchmark .ours tr:first-child > * {border-top:1.5px solid #a4bedb;}
+.benchmark .ours tr > * {background:#f0f7ff;}
+.benchmark .ours [scope=row],.benchmark strong {color:#065799;}
+.benchmark tbody tr:hover > * {background:#e3f0ff;}
+.full-table-card .second {text-decoration:underline; text-underline-offset:.17em;}
 .table-key {color:var(--ink-muted); font-size:.81rem; margin:13px 0 0;}
+@container (min-width:944px) {
+  .benchmark thead tr + tr th {padding-inline:1px;}
+}
+@container (width < 944px) {
+  .benchmark {font-size:.82rem;}
+  .benchmark th,.benchmark td {padding:9px 5px;}
+  .benchmark thead th[colspan] {text-align:left;}
+  .benchmark thead th[colspan] div {position:sticky; left:6rem; width:max-content; margin-left:6px;}
+}
 @media(max-width:750px) {
-  .benchmark th,.benchmark td {padding:8px 6px;}
-  .benchmark [scope=rowgroup] {writing-mode:vertical-rl; padding:7px;}
-  .benchmark [scope=rowgroup] span {display:none;}
-  .benchmark [scope=row] {white-space:normal; min-width:92px;}
   .detail-pair {gap:8px;}
+  .full-table-card .badge-blue {display:none;}
 }
 .table-card-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
 .badge-blue { background: var(--blue-soft); color: var(--blue); font-weight: 700; font-size: 0.8rem; padding: 5px 12px; border-radius: 999px; }

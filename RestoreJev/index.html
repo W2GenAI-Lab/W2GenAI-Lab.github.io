@@ -49,7 +49,7 @@
       </div>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="assets/RestoreJev.pdf">Paper <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2612.49100" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
         <a class="btn btn-dark" href="https://github.com/W2GenAI-Lab/RestoreJev">GitHub <span aria-hidden="true">↗</span></a>
         <a class="btn btn-hf" href="https://huggingface.co/W2GenAI/RestoreJev">Models <span aria-hidden="true">↗</span></a>
         <a class="btn btn-film" href="assets/video/RestoreJev-film-1080p.mp4" data-film="0" aria-haspopup="dialog" aria-label="Watch the 52-second project video"><svg viewBox="0 0 18 18" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M4 2.5a1 1 0 0 1 1.5-.86L16 8.14a1 1 0 0 1 0 1.72L5.5 16.36A1 1 0 0 1 4 15.5Z"/></svg>Video <span>0:52</span></a>
@@ -257,141 +257,109 @@
         </figcaption>
       </figure>
 
-      <!-- Compact MiO100 Summary Table -->
+      <!-- MiO100 scores in the column order of Table 4, with preloaded times from Table 5 -->
       <div class="panel-card full-table-card">
         <div class="table-card-head">
           <div>
             <h3>MiO100 results</h3>
-            <p class="panel-desc">We evaluate quality on 1,440 images across three degradation groups. Baseline scores come from the papers cited in Table 4. We time the same 48 images for each system, using a replacement planner for AgenticIR and 4KAgent.</p>
+            <p class="panel-desc">Quality scores cover 1,440 images, with baselines from the papers cited in Table 4. We time 48 images on one H200 with models preloaded, using a replacement planner for AgenticIR and 4KAgent.</p>
           </div>
           <span class="badge-blue">Tables 4 &amp; 5</span>
         </div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="MiO100 scores by group and method">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="MiO100 results by method, degradation group and metric">
           <table class="benchmark">
+            <colgroup span="1"></colgroup>
+            <colgroup span="8"></colgroup>
+            <colgroup span="8"></colgroup>
+            <colgroup span="8"></colgroup>
+            <colgroup span="1"></colgroup>
             <thead>
               <tr>
-                <th rowspan="2" scope="col">Benchmark</th>
-                <th rowspan="2" scope="col">Metric</th>
-                <th colspan="5" scope="colgroup">Restoration agents</th>
-                <th colspan="3" scope="colgroup" class="ours">RestoreJev</th>
+                <th scope="col" rowspan="2">Method</th>
+                <th scope="colgroup" colspan="8"><div>Group A <span>640 images</span></div></th>
+                <th scope="colgroup" colspan="8"><div>Group B <span>400 images</span></div></th>
+                <th scope="colgroup" colspan="8"><div>Group C <span>400 images</span></div></th>
+                <th scope="colgroup" class="timing">Timing<span>48 images</span></th>
               </tr>
-              <tr><th scope="col">AgenticIR</th><th scope="col">MAIR</th><th scope="col">4KAgent</th><th scope="col">SEAR</th><th scope="col">TIR-Agent</th><th scope="col" class="ours">Fidelity</th><th scope="col" class="ours">Balanced</th><th scope="col" class="ours">Perceptual</th></tr>
+              <tr>
+                <th scope="col" class="start">PSNR<br>RGB ↑</th><th scope="col">PSNR<br>Y ↑</th>
+                <th scope="col">SSIM<br>YIQ ↑</th><th scope="col">SSIM<br>Y ↑</th>
+                <th scope="col">LPIPS<br>↓</th><th scope="col">MANIQA<br>↑</th>
+                <th scope="col">CLIP-IQA<br>↑</th><th scope="col">MUSIQ<br>↑</th>
+                <th scope="col" class="start">PSNR<br>RGB ↑</th><th scope="col">PSNR<br>Y ↑</th>
+                <th scope="col">SSIM<br>YIQ ↑</th><th scope="col">SSIM<br>Y ↑</th>
+                <th scope="col">LPIPS<br>↓</th><th scope="col">MANIQA<br>↑</th>
+                <th scope="col">CLIP-IQA<br>↑</th><th scope="col">MUSIQ<br>↑</th>
+                <th scope="col" class="start">PSNR<br>RGB ↑</th><th scope="col">PSNR<br>Y ↑</th>
+                <th scope="col">SSIM<br>YIQ ↑</th><th scope="col">SSIM<br>Y ↑</th>
+                <th scope="col">LPIPS<br>↓</th><th scope="col">MANIQA<br>↑</th>
+                <th scope="col">CLIP-IQA<br>↑</th><th scope="col">MUSIQ<br>↑</th>
+                <th scope="col" class="timing">Seconds<br>per image ↓</th>
+              </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="rowgroup" rowspan="8">Group A<span>640 images</span></th>
-                <th scope="row">PSNR (RGB) ↑</th>
-                <td>21.04</td><td>21.02</td><td>–</td><td>–</td><td><strong>22.07</strong></td><td class="ours">21.89</td><td class="ours">20.57</td><td class="ours">19.61</td>
+                <th scope="row">AgenticIR</th>
+                <td class="start">21.04</td><td>–</td><td>0.682</td><td>–</td><td>0.315</td><td>0.307</td><td>0.447</td><td>56.88</td>
+                <td class="start">20.55</td><td>–</td><td>0.701</td><td>–</td><td>0.307</td><td>0.320</td><td>0.465</td><td>57.57</td>
+                <td class="start">18.82</td><td>–</td><td>0.547</td><td>–</td><td>0.449</td><td>0.270</td><td>0.395</td><td>48.68</td>
+                <td class="timing">30.96</td>
               </tr>
               <tr>
-                <th scope="row">PSNR (Y) ↑</th>
-                <td>–</td><td>–</td><td>21.48</td><td>21.80</td><td>–</td><td class="ours"><strong>23.62</strong></td><td class="ours">22.28</td><td class="ours">21.27</td>
+                <th scope="row">MAIR</th>
+                <td class="start">21.02</td><td>–</td><td>0.671</td><td>–</td><td>0.296</td><td>0.333</td><td>0.475</td><td>59.19</td>
+                <td class="start">20.92</td><td>–</td><td>0.700</td><td>–</td><td>0.279</td><td>0.354</td><td>0.508</td><td>60.98</td>
+                <td class="start">19.42</td><td>–</td><td>0.554</td><td>–</td><td>0.414</td><td>0.280</td><td>0.424</td><td>51.36</td>
+                <td class="timing">–</td>
               </tr>
               <tr>
-                <th scope="row">SSIM (YIQ) ↑</th>
-                <td>0.682</td><td>0.671</td><td>–</td><td>–</td><td>0.694</td><td class="ours"><strong>0.708</strong></td><td class="ours">0.648</td><td class="ours">0.608</td>
+                <th scope="row">4KAgent</th>
+                <td class="start">–</td><td>21.48</td><td>–</td><td>0.672</td><td>0.302</td><td>0.375</td><td>0.554</td><td>63.19</td>
+                <td class="start">–</td><td>20.95</td><td>–</td><td>0.673</td><td>0.302</td><td>0.373</td><td>0.550</td><td>62.69</td>
+                <td class="start">–</td><td>19.77</td><td>–</td><td>0.563</td><td>0.427</td><td>0.354</td><td>0.523</td><td>55.56</td>
+                <td class="timing">123.45</td>
               </tr>
               <tr>
-                <th scope="row">SSIM (Y) ↑</th>
-                <td>–</td><td>–</td><td>0.672</td><td>0.696</td><td>–</td><td class="ours"><strong>0.749</strong></td><td class="ours">0.687</td><td class="ours">0.650</td>
+                <th scope="row">SEAR</th>
+                <td class="start">–</td><td>21.80</td><td>–</td><td><span class="second">0.696</span></td><td>0.302</td><td>0.341</td><td>0.504</td><td>61.29</td>
+                <td class="start">–</td><td>22.13</td><td>–</td><td><span class="second">0.725</span></td><td>0.289</td><td>0.345</td><td>0.513</td><td>60.65</td>
+                <td class="start">–</td><td><span class="second">20.61</span></td><td>–</td><td><span class="second">0.593</span></td><td>0.417</td><td>0.274</td><td>0.442</td><td>52.73</td>
+                <td class="timing">–</td>
               </tr>
               <tr>
-                <th scope="row">LPIPS ↓</th>
-                <td>0.315</td><td>0.296</td><td>0.302</td><td>0.302</td><td>0.287</td><td class="ours">0.307</td><td class="ours"><strong>0.247</strong></td><td class="ours">0.260</td>
-              </tr>
-              <tr>
-                <th scope="row">MANIQA ↑</th>
-                <td>0.307</td><td>0.333</td><td>0.375</td><td>0.341</td><td>0.391</td><td class="ours">0.310</td><td class="ours">0.434</td><td class="ours"><strong>0.450</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">CLIP-IQA ↑</th>
-                <td>0.447</td><td>0.475</td><td>0.554</td><td>0.504</td><td>0.545</td><td class="ours">0.438</td><td class="ours">0.648</td><td class="ours"><strong>0.679</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">MUSIQ ↑</th>
-                <td>56.88</td><td>59.19</td><td>63.19</td><td>61.29</td><td>63.69</td><td class="ours">56.20</td><td class="ours">69.17</td><td class="ours"><strong>69.95</strong></td>
-              </tr>
-            </tbody>
-            <tbody>
-              <tr>
-                <th scope="rowgroup" rowspan="8">Group B<span>400 images</span></th>
-                <th scope="row">PSNR (RGB) ↑</th>
-                <td>20.55</td><td>20.92</td><td>–</td><td>–</td><td><strong>22.80</strong></td><td class="ours">22.13</td><td class="ours">20.91</td><td class="ours">19.80</td>
-              </tr>
-              <tr>
-                <th scope="row">PSNR (Y) ↑</th>
-                <td>–</td><td>–</td><td>20.95</td><td>22.13</td><td>–</td><td class="ours"><strong>23.84</strong></td><td class="ours">22.60</td><td class="ours">21.43</td>
-              </tr>
-              <tr>
-                <th scope="row">SSIM (YIQ) ↑</th>
-                <td>0.701</td><td>0.700</td><td>–</td><td>–</td><td><strong>0.734</strong></td><td class="ours">0.728</td><td class="ours">0.668</td><td class="ours">0.635</td>
-              </tr>
-              <tr>
-                <th scope="row">SSIM (Y) ↑</th>
-                <td>–</td><td>–</td><td>0.673</td><td>0.725</td><td>–</td><td class="ours"><strong>0.767</strong></td><td class="ours">0.708</td><td class="ours">0.682</td>
-              </tr>
-              <tr>
-                <th scope="row">LPIPS ↓</th>
-                <td>0.307</td><td>0.279</td><td>0.302</td><td>0.289</td><td>0.273</td><td class="ours">0.308</td><td class="ours"><strong>0.229</strong></td><td class="ours">0.242</td>
-              </tr>
-              <tr>
-                <th scope="row">MANIQA ↑</th>
-                <td>0.320</td><td>0.354</td><td>0.373</td><td>0.345</td><td>0.400</td><td class="ours">0.307</td><td class="ours">0.443</td><td class="ours"><strong>0.451</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">CLIP-IQA ↑</th>
-                <td>0.465</td><td>0.508</td><td>0.550</td><td>0.513</td><td>0.549</td><td class="ours">0.438</td><td class="ours">0.654</td><td class="ours"><strong>0.669</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">MUSIQ ↑</th>
-                <td>57.57</td><td>60.98</td><td>62.69</td><td>60.65</td><td>65.24</td><td class="ours">55.72</td><td class="ours">70.11</td><td class="ours"><strong>70.30</strong></td>
+                <th scope="row">TIR-Agent</th>
+                <td class="start"><strong>22.07</strong></td><td>–</td><td><span class="second">0.694</span></td><td>–</td><td>0.287</td><td>0.391</td><td>0.545</td><td>63.69</td>
+                <td class="start"><strong>22.80</strong></td><td>–</td><td><strong>0.734</strong></td><td>–</td><td>0.273</td><td>0.400</td><td>0.549</td><td>65.24</td>
+                <td class="start"><span class="second">19.53</span></td><td>–</td><td><span class="second">0.564</span></td><td>–</td><td>0.412</td><td>0.374</td><td>0.549</td><td>56.93</td>
+                <td class="timing">–</td>
               </tr>
             </tbody>
-            <tbody>
+            <tbody class="ours">
               <tr>
-                <th scope="rowgroup" rowspan="8">Group C<span>400 images</span></th>
-                <th scope="row">PSNR (RGB) ↑</th>
-                <td>18.82</td><td>19.42</td><td>–</td><td>–</td><td>19.53</td><td class="ours"><strong>19.94</strong></td><td class="ours">18.26</td><td class="ours">17.90</td>
+                <th scope="row">RestoreJev <span>(fidelity)</span></th>
+                <td class="start"><span class="second">21.89</span></td><td><strong>23.62</strong></td><td><strong>0.708</strong></td><td><strong>0.749</strong></td><td>0.307</td><td>0.310</td><td>0.438</td><td>56.20</td>
+                <td class="start"><span class="second">22.13</span></td><td><strong>23.84</strong></td><td><span class="second">0.728</span></td><td><strong>0.767</strong></td><td>0.308</td><td>0.307</td><td>0.438</td><td>55.72</td>
+                <td class="start"><strong>19.94</strong></td><td><strong>21.58</strong></td><td><strong>0.590</strong></td><td><strong>0.635</strong></td><td>0.440</td><td>0.250</td><td>0.361</td><td>45.81</td>
+                <td class="timing">2.93</td>
               </tr>
               <tr>
-                <th scope="row">PSNR (Y) ↑</th>
-                <td>–</td><td>–</td><td>19.77</td><td>20.61</td><td>–</td><td class="ours"><strong>21.58</strong></td><td class="ours">19.87</td><td class="ours">19.50</td>
+                <th scope="row">RestoreJev <span>(balanced)</span></th>
+                <td class="start">20.57</td><td><span class="second">22.28</span></td><td>0.648</td><td>0.687</td><td><strong>0.247</strong></td><td><span class="second">0.434</span></td><td><span class="second">0.648</span></td><td><span class="second">69.17</span></td>
+                <td class="start">20.91</td><td><span class="second">22.60</span></td><td>0.668</td><td>0.708</td><td><strong>0.229</strong></td><td><span class="second">0.443</span></td><td><span class="second">0.654</span></td><td><span class="second">70.11</span></td>
+                <td class="start">18.26</td><td>19.87</td><td>0.515</td><td>0.559</td><td><strong>0.318</strong></td><td><span class="second">0.442</span></td><td><span class="second">0.677</span></td><td><span class="second">69.41</span></td>
+                <td class="timing">2.06</td>
               </tr>
               <tr>
-                <th scope="row">SSIM (YIQ) ↑</th>
-                <td>0.547</td><td>0.554</td><td>–</td><td>–</td><td>0.564</td><td class="ours"><strong>0.590</strong></td><td class="ours">0.515</td><td class="ours">0.504</td>
-              </tr>
-              <tr>
-                <th scope="row">SSIM (Y) ↑</th>
-                <td>–</td><td>–</td><td>0.563</td><td>0.593</td><td>–</td><td class="ours"><strong>0.635</strong></td><td class="ours">0.559</td><td class="ours">0.547</td>
-              </tr>
-              <tr>
-                <th scope="row">LPIPS ↓</th>
-                <td>0.449</td><td>0.414</td><td>0.427</td><td>0.417</td><td>0.412</td><td class="ours">0.440</td><td class="ours"><strong>0.318</strong></td><td class="ours">0.328</td>
-              </tr>
-              <tr>
-                <th scope="row">MANIQA ↑</th>
-                <td>0.270</td><td>0.280</td><td>0.354</td><td>0.274</td><td>0.374</td><td class="ours">0.250</td><td class="ours">0.442</td><td class="ours"><strong>0.444</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">CLIP-IQA ↑</th>
-                <td>0.395</td><td>0.424</td><td>0.523</td><td>0.442</td><td>0.549</td><td class="ours">0.361</td><td class="ours">0.677</td><td class="ours"><strong>0.687</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">MUSIQ ↑</th>
-                <td>48.68</td><td>51.36</td><td>55.56</td><td>52.73</td><td>56.93</td><td class="ours">45.81</td><td class="ours">69.41</td><td class="ours"><strong>69.54</strong></td>
-              </tr>
-            </tbody>
-            <tbody>
-              <tr>
-                <th scope="rowgroup" rowspan="1">Timing<span>48 images</span></th>
-                <th scope="row">Seconds per image ↓</th>
-                <td>30.96</td><td>–</td><td>123.45</td><td>–</td><td>–</td><td class="ours">2.93</td><td class="ours">2.06</td><td class="ours"><strong>1.67</strong></td>
+                <th scope="row">RestoreJev <span>(perceptual)</span></th>
+                <td class="start">19.61</td><td>21.27</td><td>0.608</td><td>0.650</td><td><span class="second">0.260</span></td><td><strong>0.450</strong></td><td><strong>0.679</strong></td><td><strong>69.95</strong></td>
+                <td class="start">19.80</td><td>21.43</td><td>0.635</td><td>0.682</td><td><span class="second">0.242</span></td><td><strong>0.451</strong></td><td><strong>0.669</strong></td><td><strong>70.30</strong></td>
+                <td class="start">17.90</td><td>19.50</td><td>0.504</td><td>0.547</td><td><span class="second">0.328</span></td><td><strong>0.444</strong></td><td><strong>0.687</strong></td><td><strong>69.54</strong></td>
+                <td class="timing"><strong>1.67</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="table-key">Bold indicates the best score in each row. A dash marks an unreported value. Y denotes luminance. Timing uses one H200 with models preloaded.</p>
+        <p class="table-key"><strong>Bold</strong> and <span class="second">underline</span> mark the best and second-best quality scores in each column. A dash marks an unreported value. Y denotes luminance.</p>
       </div>
     </div>
   </section>
@@ -403,10 +371,10 @@
       </div>
       <div class="bib-card">
         <button id="copyBibBtn" class="copy-btn">Copy BibTeX</button>
-        <pre id="bibtexCode">@misc{fei2026restorejev,
+        <pre id="bibtexCode">@article{fei2026restorejev,
   title   = {RestoreJev: Learning Agentic Image Restoration with System One Decisions},
   author  = {Fei, Song and Ye, Tian and Yang, Sicheng and Li, Wenxue and Zhu, Lei},
-  note    = {Manuscript},
+  journal = {arXiv preprint arXiv:2612.49100},
   year    = {2026}
 }</pre>
       </div>
