@@ -74,17 +74,22 @@
       <figure class="paper-figure">
         <img src="assets/img/teaser.png" alt="A language planner generates and parses a tool call. Jev predicts all action probabilities in one pass." />
       </figure>
-      <div id="method">
-        <h3>How RestoreJev chooses the next edit</h3>
-        <p>Removing rain gives the largest immediate gain in this low-light scene. Brightening first leads to a better final result. RestoreJev learns from the best outcome along each path, after accounting for the cost of each edit.</p>
-        <a class="watch-backup" href="assets/video/RestoreJev-film-1080p.mp4#t=30.10" data-film="30.10" aria-haspopup="dialog">▶ Watch the example</a>
       <figure class="paper-figure">
         <img src="assets/img/method.png" alt="RestoreJev chooses one action per forward pass and runs only the selected tool" loading="lazy" />
         <figcaption>
           After each edit, RestoreJev scores all 23 tools and STOP again using the updated image.
         </figcaption>
       </figure>
-
+      <div id="method">
+        <h3>How RestoreJev chooses the next edit</h3>
+        <p>Removing rain gives the largest immediate gain in this low-light scene. Brightening first leads to a better final result. RestoreJev learns from the best outcome along each path, after accounting for the cost of each edit.</p>
+        <a class="watch-backup" href="assets/video/RestoreJev-film-1080p.mp4#t=30.10" data-film="30.10" aria-haspopup="dialog">▶ Watch the example</a>
+        <figure class="paper-figure">
+          <img src="assets/img/data_tree.png" alt="Offline lookahead value backup, group-first soft targets, and Jev training on a low-light rainy scene" loading="lazy" />
+          <figcaption>
+            Offline trajectories pass each path's net gain back to its first action, and group-first soft targets keep crowded tool families from drowning out a stronger single tool.
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>

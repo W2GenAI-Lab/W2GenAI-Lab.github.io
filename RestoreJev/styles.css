@@ -375,7 +375,7 @@ h1,h2 { text-wrap:balance; }
   #sectionNav.open {display:grid;}
   #sectionNav a {font-size:.88rem; padding:9px; gap:8px; }
   .lab-signature {display:none;}
-  section, header, details { scroll-margin-top: 65px; }
+  section, header { scroll-margin-top: 65px; }
 }
 @media(max-width:680px) {
   body {padding:0 7px;}

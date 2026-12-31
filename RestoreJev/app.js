@@ -465,12 +465,6 @@ function currentSection() {
 window.addEventListener('scroll', currentSection, {passive:true});
 window.addEventListener('load', currentSection);
 currentSection();
-function revealDetails() {
-  const target = get(location.hash.slice(1));
-  if (target instanceof HTMLDetailsElement) target.open = true;
-}
-window.addEventListener('hashchange', revealDetails);
-revealDetails();
 
 // Offline video player. Embedded MP4 subtitles are inconsistently supported
 // across browsers on file: URLs, so render the timed text below the photo.
