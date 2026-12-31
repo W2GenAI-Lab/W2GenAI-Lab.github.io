@@ -354,64 +354,95 @@ const SCENES = {
 };
 
 let activeScene = 'c1';
+let activeLeft = 'bal';
+let activeRight = 'per';
+let activeView = 'crop';
+
+function syncChips() {
+  document.querySelectorAll('#leftChips .chip').forEach(b => {
+    const on = b.dataset.left === activeLeft;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  document.querySelectorAll('#rightChips .chip').forEach(b => {
+    const on = b.dataset.right === activeRight;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  document.querySelectorAll('#viewToggle .vbtn').forEach(b => {
+    const on = b.dataset.view === activeView;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
 
 function renderCompare() {
   const sc = SCENES[activeScene];
-  const lKey = document.getElementById('leftSelect').value;
-  const rKey = document.getElementById('rightSelect').value;
-  const lm = sc.methods[lKey];
-  const rm = sc.methods[rKey];
+  const lm = sc.methods[activeLeft];
+  const rm = sc.methods[activeRight];
+  const suffix = activeView === 'crop' ? 'crop' : 'full';
+  const stage = get('sliderStage');
 
-  document.getElementById('imgLeft').src = `assets/img/${sc.prefix}_${lKey}_full.jpg`;
-  document.getElementById('imgRight').src = `assets/img/${sc.prefix}_${rKey}_full.jpg`;
+  get('imgLeft').src = `assets/img/${sc.prefix}_${activeLeft}_${suffix}.jpg`;
+  get('imgRight').src = `assets/img/${sc.prefix}_${activeRight}_${suffix}.jpg`;
+  get('contextImg').src = `assets/img/${sc.prefix}_${activeRight}_full.jpg`;
+  get('contextImg').alt = `${sc.title} — ${rm.name}, full scene with marked region`;
   get('sceneDescription').textContent = sc.title;
+  get('stageCaption').textContent = activeView === 'crop' ? 'Enlarged red-box detail' : 'Full image comparison';
   get('imgLeft').alt = sc.title + ' — ' + lm.name;
   get('imgRight').alt = sc.title + ' — ' + rm.name;
-  get('sliderStage').style.aspectRatio = activeScene === 'c0' ? '420 / 327' : '420 / 262';
-  const name = m => m.name.replace('RestoreJev (','').replace(')','').replace('Degraded Input','Input');
-  get('tagLeft').textContent = name(lm);
-  get('tagRight').textContent = name(rm);
-  for (const [side, key, method] of [['Left', lKey, lm], ['Right', rKey, rm]]) {
-    const detail = get('detail' + side);
-    detail.src = `assets/img/${sc.prefix}_${key}_crop.jpg`;
-    detail.alt = sc.title + ' — ' + method.name + ', enlarged detail';
-    get('detail' + side + 'Name').textContent = name(method);
-  }
-  get('compareMeta').innerHTML = [lm,rm].map(m => `
-    <div class="meta-pill">
+  stage.classList.toggle('view-full', activeView === 'full');
+  stage.classList.toggle('ratio-c0', activeScene === 'c0');
+  const shortName = m => m.name.replace('RestoreJev (','').replace(')','').replace('Degraded Input','Input');
+  get('tagLeft').textContent = `${shortName(lm)} · ${lm.psnr}`;
+  get('tagRight').textContent = `${shortName(rm)} · ${rm.psnr}`;
+  get('compareMeta').innerHTML = [
+    [lm, 'meta-left'],
+    [rm, 'meta-right']
+  ].map(([m, cls]) => `
+    <div class="meta-pill ${cls}">
       <strong>${m.name}</strong>
-      <span>${m.psnr}${m.calls === '--' ? '' : ' · ' + m.calls}</span>
+      <span class="meta-stat">${m.psnr}${m.calls === '--' ? '' : ' · ' + m.calls}</span>
       <code>${m.path.replaceAll('->','→')}</code>
     </div>`).join('');
-  setSplit(get('sliderStage'));
+  syncChips();
+  setSplit(stage);
 }
 
-document.getElementById('leftSelect').addEventListener('change', renderCompare);
-document.getElementById('rightSelect').addEventListener('change', renderCompare);
+document.querySelectorAll('#leftChips .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeLeft = btn.dataset.left;
+    renderCompare();
+  });
+});
+document.querySelectorAll('#rightChips .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeRight = btn.dataset.right;
+    renderCompare();
+  });
+});
+document.querySelectorAll('#viewToggle .vbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeView = btn.dataset.view;
+    renderCompare();
+  });
+});
 
 function setSplit(stage) {
   const range = stage.querySelector('.slider-range');
   const value = Number(range.value);
   stage.querySelector('.slider-overlay').style.clipPath = `inset(0 ${100-value}% 0 0)`;
   stage.querySelector('.slider-handle').style.left = `${value}%`;
-  const left = stage.querySelector('.stage-tag-left');
-  const right = stage.querySelector('.stage-tag-right');
-  if (left) left.hidden = value < 25;
-  if (right) right.hidden = value > 75;
-  range.setAttribute('aria-valuetext', `${value}% ${left?.textContent ?? 'input'}, ${100-value}% ${right?.textContent ?? 'balanced'}`);
+  const left = stage.querySelector('.stage-tag-left, .g-badge-left');
+  const right = stage.querySelector('.stage-tag-right, .g-badge-right');
+  if (left) left.hidden = value < 22;
+  if (right) right.hidden = value > 78;
+  range.setAttribute('aria-valuetext', `${value}% ${left?.textContent ?? 'input'}, ${100-value}% ${right?.textContent ?? 'restored'}`);
 }
 
 document.querySelectorAll('.slider-stage').forEach(stage => {
   stage.querySelector('.slider-range').addEventListener('input', () => setSplit(stage));
   setSplit(stage);
-});
-document.querySelectorAll('[data-compare]').forEach(link => {
-  link.addEventListener('click', () => {
-    get('leftSelect').value = 'lq';
-    get('rightSelect').value = 'bal';
-    get('sliderRange').value = '50';
-    document.querySelector(`[data-scene="${link.dataset.compare}"]`).click();
-  });
 });
 
 // 3. Copy BibTeX
@@ -435,7 +466,7 @@ renderTrace();
 const startScene = new URLSearchParams(location.search).get('scene');
 const initialTab = [...document.querySelectorAll('[data-scene]')].find(tab => tab.dataset.scene === startScene);
 if (initialTab) {
-  get('rightSelect').value = 'gt';
+  activeRight = 'gt';
   initialTab.click();
 } else {
   renderCompare();

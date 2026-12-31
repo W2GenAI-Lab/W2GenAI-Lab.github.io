@@ -98,44 +98,52 @@
     <div class="container">
       <div class="section-head">
         <h2>Gallery</h2>
-        <p>Drag each divider to compare the input on the left with the balanced restoration on the right. Select a scene to see the full image and other methods.</p>
+        <p>Drag each divider to compare the degraded input on the left with RestoreJev on the right.</p>
       </div>
       <div class="gallery-grid">
-        <figure>
-          <div class="slider-stage">
-            <img class="slider-img" src="assets/img/c3_bal_crop.jpg" loading="lazy" alt="Restored detail of golden scales" />
-            <div class="slider-overlay"><img class="slider-img" src="assets/img/c3_lq_crop.jpg" loading="lazy" alt="Degraded detail of golden scales" /></div>
-            <div class="slider-handle" aria-hidden="true"><div class="slider-knob">&#8596;</div></div>
-            <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Dragon before and after restoration" />
+        <figure class="gallery-card">
+          <div class="slider-stage gallery-stage">
+            <img class="slider-img" src="assets/img/t0_per_s3.jpg" loading="lazy" alt="Golden retriever restored with Perceptual goal" />
+            <div class="slider-overlay"><img class="slider-img" src="assets/img/t0_s0.jpg" loading="lazy" alt="Golden retriever degraded by rain and haze" /></div>
+            <div class="slider-handle" aria-hidden="true"><div class="slider-knob">&#9664; &#9654;</div></div>
+            <span class="g-badge g-badge-left">Input</span>
+            <span class="g-badge g-badge-right g-teal">Perceptual</span>
+            <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Golden retriever before and after restoration" />
           </div>
-          <figcaption><a href="#compare" data-compare="c3">Dragon <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption><strong>Golden Retriever</strong><span>Rain + Haze · Restormer → DehazeFormer → OSEDiff</span></figcaption>
         </figure>
-        <figure>
-          <div class="slider-stage">
-            <img class="slider-img" src="assets/img/c1_bal_crop.jpg" loading="lazy" alt="Restored detail of snow and flowing water" />
-            <div class="slider-overlay"><img class="slider-img" src="assets/img/c1_lq_crop.jpg" loading="lazy" alt="Degraded detail of snow and flowing water" /></div>
-            <div class="slider-handle" aria-hidden="true"><div class="slider-knob">&#8596;</div></div>
-            <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Snowy river before and after restoration" />
+        <figure class="gallery-card">
+          <div class="slider-stage gallery-stage">
+            <img class="slider-img" src="assets/img/mot_per.jpg" loading="lazy" alt="Breakfast table restored from haze and defocus blur" />
+            <div class="slider-overlay"><img class="slider-img" src="assets/img/mot_lq.jpg" loading="lazy" alt="Breakfast table degraded by haze and defocus blur" /></div>
+            <div class="slider-handle" aria-hidden="true"><div class="slider-knob">&#9664; &#9654;</div></div>
+            <span class="g-badge g-badge-left">Input</span>
+            <span class="g-badge g-badge-right g-teal">Perceptual</span>
+            <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Breakfast table before and after restoration" />
           </div>
-          <figcaption><a href="#compare" data-compare="c1">Snowy river <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption><strong>Tabletop</strong><span>Haze + Defocus Blur · LaKDNet → RIDCP → OSEDiff</span></figcaption>
         </figure>
-        <figure>
-          <div class="slider-stage">
-            <img class="slider-img" src="assets/img/c0_bal_crop.jpg" loading="lazy" alt="Restored detail of a rocky peak" />
-            <div class="slider-overlay"><img class="slider-img" src="assets/img/c0_lq_crop.jpg" loading="lazy" alt="Degraded detail of a rocky peak" /></div>
-            <div class="slider-handle" aria-hidden="true"><div class="slider-knob">&#8596;</div></div>
-            <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Mountain before and after restoration" />
+        <figure class="gallery-card">
+          <div class="slider-stage gallery-stage">
+            <img class="slider-img" src="assets/img/t1_s2.jpg" loading="lazy" alt="Alpine peak restored from low light and noise" />
+            <div class="slider-overlay"><img class="slider-img" src="assets/img/t1_s0.jpg" loading="lazy" alt="Alpine peak degraded by low light and heavy noise" /></div>
+            <div class="slider-handle" aria-hidden="true"><div class="slider-knob">&#9664; &#9654;</div></div>
+            <span class="g-badge g-badge-left">Input</span>
+            <span class="g-badge g-badge-right">Fidelity</span>
+            <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Alpine peak before and after restoration" />
           </div>
-          <figcaption><a href="#compare" data-compare="c0">Mountain <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption><strong>Alpine Peak</strong><span>Low Light + Noise · X-Restormer → Gamma</span></figcaption>
         </figure>
-        <figure>
-          <div class="slider-stage">
-            <img class="slider-img" src="assets/img/c2_bal_crop.jpg" loading="lazy" alt="Restored detail of a sleeve label" />
-            <div class="slider-overlay"><img class="slider-img" src="assets/img/c2_lq_crop.jpg" loading="lazy" alt="Degraded detail of a sleeve label" /></div>
-            <div class="slider-handle" aria-hidden="true"><div class="slider-knob">&#8596;</div></div>
-            <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Workshop before and after restoration" />
+        <figure class="gallery-card">
+          <div class="slider-stage gallery-stage">
+            <img class="slider-img" src="assets/img/c3_bal_crop.jpg" loading="lazy" alt="Golden dragon scales restored from rain, noise, and low resolution" />
+            <div class="slider-overlay"><img class="slider-img" src="assets/img/c3_lq_crop.jpg" loading="lazy" alt="Golden dragon scales degraded by rain, noise, and low resolution" /></div>
+            <div class="slider-handle" aria-hidden="true"><div class="slider-knob">&#9664; &#9654;</div></div>
+            <span class="g-badge g-badge-left">Input</span>
+            <span class="g-badge g-badge-right">Balanced</span>
+            <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Dragon scales before and after restoration" />
           </div>
-          <figcaption><a href="#compare" data-compare="c2">Workshop <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption><strong>Dragon Scales</strong><span>Rain + Noise + LR · HAT-GAN → X-Restormer</span></figcaption>
         </figure>
       </div>
     </div>
@@ -184,66 +192,85 @@
     </div>
   </section>
 
-  <!-- Interactive Before/After Visual Comparison Slider -->
+  <!-- Interactive Before/After Visual Comparison Workbench -->
   <section id="compare" class="section">
     <div class="container">
       <div class="section-head">
         <h2>Compare methods and goals</h2>
-        <p>Drag the divider to compare entire images. The enlarged views below show both results for the marked region. On the snowy river, changing the goal reverses the order of RIDCP and OSEDiff.</p>
+        <p>Select a MiO100 scene and any pair of methods or goals, then drag directly on the enlarged red-boxed detail (or switch to the full image). On the snowy river, changing the goal reverses the order of RIDCP and OSEDiff.</p>
       </div>
 
-      <div class="compare-toolbar">
-        <div class="pill-group" id="sceneTabs">
-          <button class="pill active" data-scene="c1"><img src="assets/img/c1_fid_full.jpg" width="120" height="64" alt="" loading="lazy" /><span>Snowy river</span></button>
-          <button class="pill" data-scene="c3"><img src="assets/img/c3_fid_full.jpg" width="120" height="64" alt="" loading="lazy" /><span>Dragon</span></button>
-          <button class="pill" data-scene="c0"><img src="assets/img/c0_fid_full.jpg" width="120" height="64" alt="" loading="lazy" /><span>Mountain</span></button>
-          <button class="pill" data-scene="c2"><img src="assets/img/c2_fid_full.jpg" width="120" height="64" alt="" loading="lazy" /><span>Workshop</span></button>
-        </div>
-      </div>
-
-      <div class="compare-selectors">
-        <div class="sel-group">
-          <label for="leftSelect">Left</label>
-          <select id="leftSelect">
-            <option value="lq">Degraded input</option>
-            <option value="air">AgenticIR (rerun)</option>
-            <option value="4ka">4KAgent (rerun)</option>
-            <option value="fid">RestoreJev — Fidelity</option>
-            <option value="bal" selected>RestoreJev — Balanced</option>
-            <option value="per">RestoreJev — Perceptual</option>
-          </select>
-        </div>
-        <div class="sel-group">
-          <label for="rightSelect">Right</label>
-          <select id="rightSelect">
-            <option value="fid">RestoreJev — Fidelity</option>
-            <option value="bal">RestoreJev — Balanced</option>
-            <option value="per" selected>RestoreJev — Perceptual</option>
-            <option value="gt">Ground Truth</option>
-          </select>
+      <div class="compare-scene-bar">
+        <div class="pill-group" id="sceneTabs" role="group" aria-label="Choose a MiO100 scene">
+          <button class="pill active" data-scene="c1"><strong>Snowy River</strong><span>Haze + Noise</span></button>
+          <button class="pill" data-scene="c3"><strong>Dragon</strong><span>Rain + Noise + LR</span></button>
+          <button class="pill" data-scene="c0"><strong>Mountain</strong><span>Noise + JPEG</span></button>
+          <button class="pill" data-scene="c2"><strong>Workshop</strong><span>Haze + Blur + LR</span></button>
         </div>
       </div>
 
-      <p id="sceneDescription"></p>
-      <div class="slider-stage" id="sliderStage">
-        <img id="imgRight" class="slider-img" src="assets/img/c1_per_full.jpg" alt="Right comparison image" />
-        <div class="slider-overlay" id="sliderOverlay">
-          <img id="imgLeft" class="slider-img" src="assets/img/c1_bal_full.jpg" alt="Left comparison image" />
+      <div class="compare-workbench">
+        <!-- Left column: full-scene context + clean pill pickers + metrics -->
+        <div class="compare-sidebar">
+          <div class="overview-card">
+            <img id="contextImg" src="assets/img/c1_per_full.jpg" alt="Full scene showing marked red region" />
+            <div class="overview-cap">
+              <span id="sceneDescription">Snowy River (Group B: Haze + Noise)</span>
+              <span class="roi-hint">Red box = right view</span>
+            </div>
+          </div>
+
+          <div class="picker-block">
+            <div class="picker-row">
+              <span class="picker-label left-dot">Left</span>
+              <div class="chip-row" id="leftChips" role="group" aria-label="Left method">
+                <button type="button" class="chip" data-left="lq">Input</button>
+                <button type="button" class="chip" data-left="air">AgenticIR</button>
+                <button type="button" class="chip" data-left="4ka">4KAgent</button>
+                <button type="button" class="chip" data-left="fid">Fidelity</button>
+                <button type="button" class="chip active" data-left="bal">Balanced</button>
+                <button type="button" class="chip" data-left="per">Perceptual</button>
+              </div>
+            </div>
+            <div class="picker-row">
+              <span class="picker-label right-dot">Right</span>
+              <div class="chip-row" id="rightChips" role="group" aria-label="Right method">
+                <button type="button" class="chip" data-right="fid">Fidelity</button>
+                <button type="button" class="chip" data-right="bal">Balanced</button>
+                <button type="button" class="chip active" data-right="per">Perceptual</button>
+                <button type="button" class="chip" data-right="gt">Ground Truth</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-meta" id="compareMeta" aria-live="polite"></div>
         </div>
-        <div class="slider-handle" id="sliderHandle">
-          <div class="slider-knob" aria-hidden="true">&#8596;</div>
+
+        <!-- Right column: big unobstructed hero slider -->
+        <div class="compare-main">
+          <div class="stage-toolbar">
+            <span class="stage-caption" id="stageCaption">Enlarged red-box detail</span>
+            <div class="view-toggle" id="viewToggle" role="group" aria-label="Comparison view mode">
+              <button type="button" class="vbtn active" data-view="crop" aria-pressed="true">Zoomed detail</button>
+              <button type="button" class="vbtn" data-view="full" aria-pressed="false">Full image</button>
+            </div>
+          </div>
+          <div class="slider-stage compare-stage" id="sliderStage">
+            <img id="imgRight" class="slider-img" src="assets/img/c1_per_crop.jpg" alt="Right comparison image" />
+            <div class="slider-overlay" id="sliderOverlay">
+              <img id="imgLeft" class="slider-img" src="assets/img/c1_bal_crop.jpg" alt="Left comparison image" />
+            </div>
+            <div class="slider-handle" id="sliderHandle">
+              <div class="slider-knob" aria-hidden="true">&#9664; &#9654;</div>
+            </div>
+            <div class="stage-tag stage-tag-left" id="tagLeft"></div>
+            <div class="stage-tag stage-tag-right" id="tagRight"></div>
+            <input id="sliderRange" class="slider-range" type="range" min="0" max="100" value="50" aria-label="Comparison slider" />
+          </div>
         </div>
-        <div class="stage-tag stage-tag-left" id="tagLeft"></div>
-        <div class="stage-tag stage-tag-right" id="tagRight"></div>
-        <input id="sliderRange" class="slider-range" type="range" min="0" max="100" value="50" aria-label="Comparison slider" />
       </div>
 
-      <div class="detail-pair" aria-label="Enlarged views of the marked region">
-        <figure><figcaption id="detailLeftName"></figcaption><img id="detailLeft" width="420" height="420" loading="lazy" alt="Left detail" src="assets/img/c1_bal_crop.jpg" /></figure>
-        <figure><figcaption id="detailRightName"></figcaption><img id="detailRight" width="420" height="420" loading="lazy" alt="Right detail" src="assets/img/c1_per_crop.jpg" /></figure>
-      </div>
-      <div class="compare-meta" id="compareMeta" aria-live="polite"></div>
-      <p class="compare-note">The enlarged views show the same red-boxed region. PSNR is measured on the full image. * denotes bicubic upsampling. Paths show retained operations, while call counts include discarded trials.</p>
+      <p class="compare-note">PSNR is measured on the full image. * denotes bicubic upsampling. Paths show retained operations; call counts include discarded trials.</p>
     </div>
   </section>
 
