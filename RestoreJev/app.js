@@ -1,12 +1,13 @@
 // Recorded MiO100 trajectories from the supplement. The reference is for display only.
 const TRACES = {
   "dog": {
-    "gain": "+8.40 dB",
+    "goal": "Fidelity goal",
+    "gain": "+8.40 dB · SSIM 0.942 · MUSIQ 53.8",
     "steps": [
       {
         "caption": "Input",
         "alt": "Rain and haze on a golden retriever",
-        "psnr": "13.39 dB",
+        "psnr": "13.39 dB · MUSIQ 31.5",
         "img": "assets/img/t0_s0.jpg",
         "headline": "Remove rain with MPRNet",
         "explain": "All three leading tools remove rain. Together they receive 72% of the probability.",
@@ -35,7 +36,7 @@ const TRACES = {
         "bars": [
           {
             "name": "DehazeFormer",
-            "p": 0.32
+            "p": 0.33
           },
           {
             "name": "X-Rest. (haze)",
@@ -43,17 +44,17 @@ const TRACES = {
           },
           {
             "name": "X-Rest. (rain)",
-            "p": 0.09
+            "p": 0.10
           }
         ]
       },
       {
         "caption": "After dehazing",
         "alt": "Rain and haze on a golden retriever, after dehazing",
-        "psnr": "21.79 dB",
+        "psnr": "21.78 dB · MUSIQ 53.8",
         "img": "assets/img/t0_s2.jpg",
         "headline": "Stop after two edits",
-        "explain": "STOP is the most likely choice after two edits. PSNR has risen by 8.40 dB.",
+        "explain": "STOP is the most likely choice after two edits (PSNR +8.40 dB, SSIM 0.942, LPIPS 0.142, MUSIQ 53.82).",
         "bars": [
           {
             "name": "STOP",
@@ -72,7 +73,103 @@ const TRACES = {
     ],
     "ref": "assets/img/t0_gt.jpg"
   },
+  "dog_per": {
+    "goal": "Perceptual goal",
+    "gain": "22.08 dB · MUSIQ 74.8 (+20.9 vs Fid.)",
+    "steps": [
+      {
+        "caption": "Input",
+        "alt": "Rain and haze on a golden retriever",
+        "psnr": "13.39 dB · MUSIQ 31.5",
+        "img": "assets/img/t0_s0.jpg",
+        "headline": "Remove rain with Restormer",
+        "explain": "Under the perceptual goal, the model prefers Restormer over MPRNet for the first deraining step.",
+        "bars": [
+          {
+            "name": "Restormer (rain)",
+            "p": 0.22
+          },
+          {
+            "name": "X-Rest. (rain)",
+            "p": 0.21
+          },
+          {
+            "name": "MPRNet (rain)",
+            "p": 0.17
+          }
+        ]
+      },
+      {
+        "caption": "After deraining",
+        "alt": "Golden retriever after Restormer deraining",
+        "psnr": "14.54 dB · MUSIQ 48.8",
+        "img": "assets/img/t0_per_s1.jpg",
+        "headline": "Remove haze with DehazeFormer",
+        "explain": "DehazeFormer leads next, while OSEDiff already rises to third place in anticipation of perceptual enhancement.",
+        "bars": [
+          {
+            "name": "DehazeFormer",
+            "p": 0.22
+          },
+          {
+            "name": "X-Rest. (haze)",
+            "p": 0.20
+          },
+          {
+            "name": "OSEDiff",
+            "p": 0.16
+          }
+        ]
+      },
+      {
+        "caption": "After dehazing",
+        "alt": "Golden retriever after DehazeFormer dehazing",
+        "psnr": "22.85 dB · MUSIQ 54.7",
+        "img": "assets/img/t0_per_s2.jpg",
+        "headline": "Enhance detail with OSEDiff",
+        "explain": "Instead of stopping like Fidelity mode, Perceptual mode assigns 54% combined mass to generative enhancers (OSEDiff + PiSA-SR).",
+        "bars": [
+          {
+            "name": "OSEDiff",
+            "p": 0.28
+          },
+          {
+            "name": "PiSA-SR",
+            "p": 0.25
+          },
+          {
+            "name": "STOP",
+            "p": 0.12
+          }
+        ]
+      },
+      {
+        "caption": "After OSEDiff",
+        "alt": "Golden retriever after OSEDiff perceptual enhancement",
+        "psnr": "22.08 dB · MUSIQ 74.8",
+        "img": "assets/img/t0_per_s3.jpg",
+        "headline": "Stop decisively after three edits",
+        "explain": "OSEDiff lifts MUSIQ from 54.67 to 74.75 (+20.93 over Fidelity), CLIP-IQA to 0.561, and MANIQA to 0.430. STOP dominates at 62%.",
+        "bars": [
+          {
+            "name": "STOP",
+            "p": 0.62
+          },
+          {
+            "name": "Restormer (mot.)",
+            "p": 0.04
+          },
+          {
+            "name": "X-Rest. (mot.)",
+            "p": 0.03
+          }
+        ]
+      }
+    ],
+    "ref": "assets/img/t0_gt.jpg"
+  },
   "mountain": {
+    "goal": "Fidelity goal",
     "gain": "+10.32 dB",
     "steps": [
       {
@@ -148,22 +245,29 @@ const TRACES = {
 let activeTrace = 'dog';
 let activeStep = 0;
 const get = id => document.getElementById(id);
-const frames = [...document.querySelectorAll('[data-step]')];
+const stepper = get('traceStepper');
 function renderTrace() {
   const trace = TRACES[activeTrace];
+  const n = trace.steps.length;
+  if (activeStep >= n) activeStep = n - 1;
   const chosen = trace.steps[activeStep];
+  const goalEl = get('traceGoalLabel');
+  if (goalEl) goalEl.textContent = trace.goal || 'Fidelity goal';
   get('traceGain').textContent = trace.gain;
   get('referenceLink').href = trace.ref;
-  frames.forEach((frame, index) => {
-    const step = trace.steps[index];
-    const img = frame.querySelector('img');
-    if (img.getAttribute('src') !== step.img) img.src = step.img;
-    img.alt = step.alt;
-    frame.querySelector('b').textContent = step.caption;
-    frame.querySelector('.psnr').textContent = step.psnr;
-    frame.setAttribute('aria-pressed', index === activeStep);
+  stepper.classList.toggle('steps-4', n === 4);
+  stepper.innerHTML = trace.steps.map((step, index) => `
+    <button class="frame" data-step="${index}" aria-pressed="${index === activeStep}" aria-controls="traceDetails">
+      <img src="${step.img}" width="480" height="360" alt="${step.alt}" />
+      <span class="step-caption"><b>${step.caption}</b><span class="psnr">${step.psnr}</span></span>
+    </button>`).join('');
+  stepper.querySelectorAll('[data-step]').forEach((button, i) => {
+    button.addEventListener('click', () => {
+      activeStep = i;
+      renderTrace();
+    });
   });
-  get('traceStepBadge').textContent = `Decision ${activeStep+1} of ${frames.length}`;
+  get('traceStepBadge').textContent = `Decision ${activeStep+1} of ${n}`;
   get('traceHeadline').textContent = chosen.headline;
   get('traceExplain').textContent = chosen.explain;
   get('traceProbBars').innerHTML = chosen.bars.map((bar, i) => `
@@ -173,10 +277,6 @@ function renderTrace() {
       <div class="pbar-val">${bar.p.toFixed(2)}</div>
     </div>`).join('');
 }
-frames.forEach((button, i) => button.addEventListener('click', () => {
-  activeStep = i;
-  renderTrace();
-}));
 for (const attr of ['trace', 'scene']) {
   const controls = document.querySelectorAll('[data-' + attr + ']');
   controls.forEach(button => {
@@ -385,21 +485,24 @@ revealDetails();
     [1710,4270,"应该先去雨，还是先去雾？"],
     [4340,7130,"RestoreJev 根据当前图像和目标直接决策，省去文本规划和工具试跑。"],
     [7150,10720,"每一步，只需一次前向计算，就能从 23 个工具和停止选项中选择。"],
-    [10760,12440,"这次，排名前三的工具都能去雨。"],
+    [10760,12440,"保真目标下，排名前三的工具都能去雨。"],
     [12470,14980,"先用 MPRNet 去雨。"],
     [15000,17270,"再根据去雨后的图像，选择 DehazeFormer 去雾。"],
-    [17300,19290,"此时，模型选择停止。"],
-    [19360,21470,"再看这张低光雨景，怎样判断先做哪一步？"],
-    [21500,23620,"第一步去雨得分更高。继续修复，还会领先吗？"],
-    [23660,25650,"第二步补上另一项操作，两条路径都达到 2.23 分。"],
-    [25680,27920,"继续探索，先提亮的路径得分更高，但多用了一步。"],
-    [27970,30020,"扣除每步代价后，先提亮的净收益仍然更高。"],
-    [30050,32200,"训练时，把每条路径的净收益传回第一步的工具。"],
-    [32260,36200,"离线搜索中，保真目标下的最佳序列先去雾，再去除散焦模糊。"],
-    [36260,40780,"感知目标下，先去除散焦模糊，再去雾，最后用超分辨率恢复细节。"],
-    [40870,43690,"单张 H200 预加载模型，均衡模式平均每张用时 2.06 秒。"],
-    [43700,47240,"在这 48 张图像上，速度约为采用替代规划器的 4KAgent 的 60 倍。"],
-    [47360,51500,"RestoreJev 通过 System One 决策，逐步完成图像修复。"]];
+    [17300,19290,"两步后选择停止，PSNR 提升 8.40 dB，SSIM 达 0.942。"],
+    [19370,22150,"同一张小狗照片切换为感知目标，模型先改用 Restormer 去雨、DehazeFormer 去雾。"],
+    [22180,26150,"两步后模型没有停止，而是继续调用 OSEDiff 恢复毛发与质感，随后停止。"],
+    [26180,30020,"相比保真模式，MUSIQ 从 53.82 跃升至 74.75，CLIP-IQA 与 MANIQA 同步大幅提升。"],
+    [30100,32210,"再看这张低光雨景，怎样判断先做哪一步？"],
+    [32240,34360,"第一步去雨得分更高。继续修复，还会领先吗？"],
+    [34400,36390,"第二步补上另一项操作，两条路径都达到 2.23 分。"],
+    [36420,38660,"继续探索，先提亮的路径得分更高，但多用了一步。"],
+    [38710,40760,"扣除每步代价后，先提亮的净收益仍然更高。"],
+    [40790,42940,"训练时，把每条路径的净收益传回第一步的工具。"],
+    [43000,46940,"离线搜索中，保真目标下的最佳序列先去雾，再去除散焦模糊。"],
+    [47000,51520,"感知目标下，先去除散焦模糊，再去雾，最后用超分辨率恢复细节。"],
+    [51610,54430,"单张 H200 预加载模型，均衡模式平均每张用时 2.06 秒。"],
+    [54440,57980,"在这 48 张图像上，速度约为 AgenticIR 的 15 倍、4KAgent 的 60 倍。"],
+    [58100,62250,"RestoreJev 通过 System One 决策，按目标逐步完成图像修复。"]];
   let current = -1;
   function sync() {
     const ms = Math.round(player.currentTime*1000);
